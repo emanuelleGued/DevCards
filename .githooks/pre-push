@@ -1,0 +1,14 @@
+#!/bin/sh
+# Bloqueia push direto para as branches protegidas.
+# Ative com: git config core.hooksPath .githooks
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/dev)
+      echo "Push bloqueado: não envie direto para '${remote_ref#refs/heads/}'."
+      echo "Envie a sua branch e abra um Pull Request para a dev:"
+      echo "  git push -u origin feat/add-card-seunome"
+      exit 1
+      ;;
+  esac
+done

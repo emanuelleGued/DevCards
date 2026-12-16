@@ -1,0 +1,14 @@
+#!/bin/sh
+# Bloqueia commits direto nas branches protegidas.
+# Ative com: git config core.hooksPath .githooks
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+
+case "$branch" in
+  main|dev)
+    echo "Commit bloqueado: você está na branch '$branch'."
+    echo "Crie sua branch de trabalho antes de commitar:"
+    echo "  git switch -c feat/add-card-seunome"
+    exit 1
+    ;;
+esac

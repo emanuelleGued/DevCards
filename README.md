@@ -1,173 +1,145 @@
 # DevCards - Minicurso Git/GitHub
 
-## Slides do minicurso
-[Minicurso Git/GitHub](https://www.canva.com/design/DAGkSRP0LUI/ouSMNMFtEqKbuL_llIP_4w/edit?utm_content=DAGkSRP0LUI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+Mural colaborativo em que cada participante do minicurso adiciona o seu **card de perfil tech**. A ideia é praticar, do começo ao fim, o fluxo de trabalho usado em equipes de desenvolvimento: issue, branch, commit, push e Pull Request.
 
-## Notion Git/Git Hub:
-[Notion](https://www.notion.so/Git-na-pr-tica-1c2acd2f0b358081a321ec87fc40edd1?source=copy_link)
+## Materiais
 
-## Objetivo do Projeto
+- [Slides do minicurso (Canva)](https://www.canva.com/design/DAGkSRP0LUI/ouSMNMFtEqKbuL_llIP_4w/edit?utm_content=DAGkSRP0LUI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+- [Git na prática (Notion)](https://www.notion.so/Git-na-pr-tica-1c2acd2f0b358081a321ec87fc40edd1?source=copy_link)
 
-Criar uma página web colaborativa onde cada participante do minicurso adicionará seu próprio **card de perfil tech**, praticando o fluxo completo de trabalho com Git e GitHub em um cenário real de desenvolvimento colaborativo.
+## Estrutura do projeto
 
-O objetivo principal é consolidar os conhecimentos do curso através da **execução prática** de um fluxo de trabalho padrão da indústria, desde a criação de uma branch até a abertura de um Pull Request.
-
----
-
-## Descrição do Projeto
-
-**DevCards da Turma** é uma aplicação web que exibe cards com informações técnicas de cada aluno. Cada card contém:
-
-- Nome completo
-- Área tech de interesse/preferência
-- Linguagem de programação favorita
-- Meta profissional na tecnologia
-- Descrição de um projeto dos sonhos
-- Uma tag/palavra que representa o aluno
-
-## Layout Base
-
-O projeto já possui:
-- Estrutura HTML inicial
-- Estilos CSS modernos (gradientes, efeitos visuais, responsividade)
-- Card modelo para orientação
-- Design pronto para receber novas contribuições
-
----
-
-## Fluxo de Trabalho - PASSO A PASSO
-
-### **ETAPA 1: Configuração Inicial**
-
-1. **Clonar o Repositório**
-```bash
-# Clone o repositório para sua máquina local
-git clone https://github.com/seu-usuario/DevCards.git
-
-# Entre na pasta do projeto
-cd DevCards
+```
+DevCards/
+├── .githooks/        # hooks que impedem commit e push direto na main e na dev
+├── .github/          # templates de issue e de Pull Request
+└── src/
+    ├── index.html    # o mural: é aqui que você adiciona o seu card
+    └── style.css     # estilos da página (não precisa mexer)
 ```
 
-### **ETAPA 2: Escolha e Atribuição da Tarefa**
+Para ver o mural, abra o arquivo `src/index.html` no navegador.
 
-1. **Acessar as Issues**
-   - Vá até a aba "Issues" do repositório
-   - Localize a issue com seu nome: `Adicionar card: [SEU NOME]`
+## Regras do repositório
 
-2. **Revisar os Critérios de Aceite**
-   - Leia cuidadosamente todos os requisitos da issue
-   - Certifique-se de entender o que precisa ser feito
+- **Ninguém faz commit nem push direto na `main` ou na `dev`.** Todo trabalho é feito em uma branch própria e entra na `dev` por Pull Request.
+- A `main` e a `dev` são protegidas no GitHub: um push direto para elas é recusado.
+- Altere apenas o seu card. Não modifique nem apague o card modelo nem os cards dos colegas.
 
-3. **Atribuir a Issue a Você** (se necessário)
-   - Na issue, clique em "Assign yourself"
+## Passo a passo
 
-### **ETAPA 3: Trabalhando na Sua Branch**
+### 1. Clone o repositório e ative os hooks
 
-1. **Atualizar a Branch dev Local**
 ```bash
-# Certifique-se de estar na branch dev
-git checkout dev
+git clone https://github.com/emanuelleGued/DevCards.git
+cd DevCards
 
-# Baixe as últimas alterações
+# Ativa os hooks do projeto, que bloqueiam commit e push direto na main e na dev
+git config core.hooksPath .githooks
+```
+
+### 2. Pegue a sua issue
+
+1. Abra a aba **Issues** do repositório.
+2. Encontre a issue com o seu nome, `[Feature] Adicionar card: [Seu Nome]`, ou crie uma usando o template **Nova Issue**.
+3. Leia os critérios de aceite.
+4. Atribua a issue a você em **Assignees**.
+
+### 3. Crie a sua branch a partir da `dev`
+
+```bash
+# Vá para a dev e baixe as últimas alterações
+git switch dev
 git pull origin dev
 
+# Crie a sua branch de trabalho (padrão: feat/add-card-seunome)
+git switch -c feat/add-card-seunome
 ```
 
-2. **Criar Sua Branch de Trabalho**
-```bash
-# Crie uma nova branch a partir de dev
-# Use o padrão: feat/add-card-seunome
-git checkout -b feat/add-card-seunome dev
-```
+### 4. Adicione o seu card
 
-3. **Desenvolver sua Funcionalidade**
-   - Abra o arquivo `index.html` em seu editor
-   - Localize o comentário: `<!-- OS NOVOS CARDS DOS ALUNOS SERÃO ADICIONADOS AQUI -->`
-   - **IMPORTANTE:** Adicione seu card **ACIMA** deste comentário
-   - **NÃO** modifique cards de outros alunos
-   - **NÃO** apague o card modelo
+1. Abra `src/index.html` no editor.
+2. Encontre o comentário `<!-- ADICIONE SEU CARD ABAIXO DESTA LINHA -->`.
+3. Cole o seu card **logo abaixo** desse comentário, ainda dentro da `<div class="container">`.
+4. Troque os textos pelos seus dados.
 
-4. **Formato do Seu Card**
+Modelo do card (é o mesmo formato do card modelo, mas com a classe `card` e o ícone `fa-user`):
+
 ```html
 <div class="card">
-  <div class="card-header">
-    <i class="fas fa-user"></i>
-    <h2>Seu nome</h2>
-  </div>
-  <div class="info"><i class="fas fa-laptop-code"></i> Área Favorita: Back-end</div>
-  <div class="info"><i class="fas fa-code"></i> Linguagem: Java</div>
-  <div class="info"><i class="fas fa-bullseye"></i>Meta: Full-Stack Dev</div>
-  <div class="info"><i class="fas fa-star"></i> Projeto dos Sonhos: Criar um aplicativo de AR que interaja com o mundo real</div>
-  <div class="tag"><i class="fas fa-tag"></i> Disciplina 🧠</div>
+    <div class="card-header">
+        <i class="fas fa-user"></i>
+        <p>Seu Nome Completo</p>
+    </div>
+    <div class="info"><i class="fas fa-laptop-code"></i> Área Favorita: Backend</div>
+    <div class="info"><i class="fas fa-code"></i> Linguagem: Java</div>
+    <div class="info"><i class="fas fa-bullseye"></i> Meta: Full-Stack Dev</div>
+    <div class="info"><i class="fas fa-star"></i> Projeto dos Sonhos: Um app de realidade aumentada</div>
+    <div class="tag"><i class="fas fa-tag"></i> Disciplina</div>
 </div>
 ```
 
-### **ETAPA 4: Commit e Push**
+| Campo | O que colocar |
+| --- | --- |
+| Nome | Seu nome completo |
+| Área Favorita | Área tech de interesse (Frontend, Backend, Dados, Segurança...) |
+| Linguagem | Sua linguagem de programação favorita |
+| Meta | Seu objetivo profissional na tecnologia |
+| Projeto dos Sonhos | Uma descrição curta do projeto que você gostaria de construir |
+| Tag | Uma palavra que represente você |
 
-1. **Verificar suas Alterações**
+Abra `src/index.html` no navegador para conferir se o card ficou certo. O contador no rodapé soma o seu card automaticamente.
+
+### 5. Faça o commit e o push
+
 ```bash
-# Veja quais arquivos foram modificados
+# Confira o que mudou: deve aparecer só src/index.html
 git status
+git diff
+
+# Adicione e faça um commit com mensagem semântica
+git add src/index.html
+git commit -m "feat: adiciona card de Seu Nome"
+
+# Envie a sua branch para o GitHub
+git push -u origin feat/add-card-seunome
 ```
 
-2. **Adicionar e Commitar**
-```bash
-# Adicione o arquivo modificado
-git add index.html
+### 6. Abra o Pull Request
 
-# Faça um commit com mensagem semântica
-git commit -m "feat: adiciona card de [Seu Nome]"
+1. No GitHub, clique em **Compare & pull request** (ou vá em **Pull requests > New pull request**).
+2. Selecione:
+   - **base:** `dev`
+   - **compare:** `feat/add-card-seunome`
+3. Preencha:
+   - **Título:** `feat: adiciona card de Seu Nome`
+   - **Descrição:** siga o template e inclua `Closes #NÚMERO_DA_ISSUE` para ligar o PR à sua issue.
+4. Na aba **Files changed**, confira se o diff mostra apenas o seu card.
+5. Clique em **Create pull request**.
+
+### 7. Revisão e merge
+
+- Se a revisão pedir ajustes, corrija na mesma branch, faça um novo commit e um novo push: o PR se atualiza sozinho.
+- Se o GitHub avisar que há **conflito** (outra pessoa adicionou um card no mesmo lugar), atualize a sua branch com a `dev` e resolva:
+
+```bash
+git switch feat/add-card-seunome
+git pull origin dev
+# Resolva o conflito em src/index.html mantendo os dois cards, depois:
+git add src/index.html
+git commit
+git push
 ```
 
-3. **Enviar para o GitHub**
+- Depois do merge, atualize a sua `dev` local:
+
 ```bash
-# Faça o push da sua branch
-git push origin feat/add-card-seunome
-```
-
-### **ETAPA 5: Criar Pull Request (PR)**
-
-1. **Acessar o Repositório no GitHub**
-   - Vá até a página do seu repositório
-   - Deverá aparecer um botão "Compare & pull request"
-
-2. **Criar o Pull Request**
-   - Clique em "New Pull Request"
-   - Selecione:
-     - Base: `dev` (do repositório principal)
-     - Compare: `feat/add-card-seunome` (sua branch)
-   
-3. **Preencher Informações do PR**
-   - **Título:** `feat: adiciona card de [Seu Nome]`
-   - **Descrição:**
-     - Referencie a issue: `Resolves #NÚMERO_DA_ISSUE`
-     - Descreva brevemente o que foi feito
-     - Liste os itens implementados
-
-4. **Revisar e Submeter**
-   - Verifique se o diff mostra apenas seu card
-   - Clique em "Create Pull Request"
-
-### **ETAPA 6: Aguardar Revisão e Merge**
-
-1. **Responder a Feedback** (se houver)
-   - O mantenedor pode solicitar ajustes
-   - Faça as correções na mesma branch
-   - Faça commit e push novamente
-
-2. **Acompanhar o Status**
-   - Verifique se o PR foi aprovado
-   - Confirme quando for mesclado (merged)
-
-3. **Atualizar seu Repositório Local**
-```bash
-# Volte para a branch dev
-git checkout dev
-
-# Baixe as alterações mescladas
+git switch dev
 git pull origin dev
 ```
 
-## Projeto Final
-<img width="820" height="789" alt="image" src="https://github.com/user-attachments/assets/d127a182-1e16-4961-8fb0-b17765c26b86" />
+## Projeto final
 
+Exemplo do mural com os cards de uma turma anterior:
+
+<img width="820" height="789" alt="Mural DevCards com os cards de uma turma anterior" src="https://github.com/user-attachments/assets/d127a182-1e16-4961-8fb0-b17765c26b86" />
