@@ -15,10 +15,29 @@ DevCards/
 ├── .github/          # templates de issue e de Pull Request
 └── src/
     ├── index.html    # o mural: é aqui que você adiciona o seu card
-    └── style.css     # estilos da página (não precisa mexer)
+    ├── style.css     # estilos da página (não precisa mexer)
+    └── favicon.svg   # ícone da aba do navegador
 ```
 
-Para ver o mural, abra o arquivo `src/index.html` no navegador.
+## Como abrir o mural no navegador
+
+**Pelo VS Code, com a extensão Live Server (recomendado)**
+
+1. Na aba de extensões (`Ctrl+Shift+X`), procure **Live Server** (de Ritwick Dey) e instale.
+2. Clique com o botão direito em `src/index.html` e escolha **Open with Live Server**.
+3. O navegador abre a página em `http://127.0.0.1:5500/src/index.html`. A cada vez que você salvar o arquivo, ela recarrega sozinha.
+
+**Pelo terminal**, na pasta do projeto:
+
+```bash
+# Windows
+start src/index.html
+
+# Linux
+xdg-open src/index.html
+```
+
+Também funciona dar dois cliques em `src/index.html` no explorador de arquivos.
 
 ## Regras do repositório
 
@@ -49,12 +68,25 @@ git config core.hooksPath .githooks
 
 ```bash
 # Vá para a dev e baixe as últimas alterações
-git switch dev
+git checkout dev
 git pull origin dev
 
 # Crie a sua branch de trabalho (padrão: feat/add-card-seunome)
-git switch -c feat/add-card-seunome
+git checkout -b feat/add-card-seunome
 ```
+
+**Outra opção: criar a branch pelo próprio GitHub**
+
+1. Abra a sua issue e, na barra lateral, em **Development**, clique em **Create a branch**.
+2. Dê o nome `feat/add-card-seunome` e, em **Change branch source**, escolha a `dev` como origem.
+3. Clique em **Create branch** e traga a branch para a sua máquina:
+
+```bash
+git fetch origin
+git checkout feat/add-card-seunome
+```
+
+Criando por aí, a branch já fica vinculada à issue.
 
 ### 4. Adicione o seu card
 
@@ -88,7 +120,7 @@ Modelo do card (é o mesmo formato do card modelo, mas com a classe `card` e o �
 | Projeto dos Sonhos | Uma descrição curta do projeto que você gostaria de construir |
 | Tag | Uma palavra que represente você |
 
-Abra `src/index.html` no navegador para conferir se o card ficou certo. O contador no rodapé soma o seu card automaticamente.
+Abra `src/index.html` no navegador (veja [Como abrir o mural no navegador](#como-abrir-o-mural-no-navegador)) para conferir se o card ficou certo. O contador no rodapé soma o seu card automaticamente.
 
 ### 5. Faça o commit e o push
 
@@ -123,7 +155,7 @@ git push -u origin feat/add-card-seunome
 - Se o GitHub avisar que há **conflito** (outra pessoa adicionou um card no mesmo lugar), atualize a sua branch com a `dev` e resolva:
 
 ```bash
-git switch feat/add-card-seunome
+git checkout feat/add-card-seunome
 git pull origin dev
 # Resolva o conflito em src/index.html mantendo os dois cards, depois:
 git add src/index.html
@@ -134,7 +166,7 @@ git push
 - Depois do merge, atualize a sua `dev` local:
 
 ```bash
-git switch dev
+git checkout dev
 git pull origin dev
 ```
 

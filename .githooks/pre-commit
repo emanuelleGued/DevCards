@@ -8,7 +8,7 @@ case "$branch" in
   main|dev)
     echo "Commit bloqueado: você está na branch '$branch'."
     echo "Crie sua branch de trabalho antes de commitar:"
-    echo "  git switch -c feat/add-card-seunome"
+    echo "  git checkout -b feat/add-card-seunome"
     exit 1
     ;;
 esac
