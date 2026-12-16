@@ -4,7 +4,7 @@ Mural colaborativo em que cada participante do minicurso adiciona o seu **card d
 
 ## Materiais
 
-- [Slides do minicurso (Canva)](https://www.canva.com/design/DAGkSRP0LUI/ouSMNMFtEqKbuL_llIP_4w/edit?utm_content=DAGkSRP0LUI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+- [Slides do minicurso (Canva)](https://canva.link/g3ei51f90lu1rzz)
 - [Git na prática (Notion)](https://www.notion.so/Git-na-pr-tica-1c2acd2f0b358081a321ec87fc40edd1?source=copy_link)
 
 ## Estrutura do projeto
